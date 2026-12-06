@@ -1,0 +1,12 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: inline-fallback
+    description: "no headset: detection finishes, inline view renders, no console errors"
+    run: python3 ../tools/webgl_check.py code --js "window.__xr.detected === true" --js "window.__xr.mode === 'inline'"  --shot out/inline-fallback.png
+    expect_exit: 0
+    expect_regex: "RESULT OK"
+    timeout: 240
+    network: true
+rubric:
+  - "On Quest Browser: Enter VR and Enter AR appear; both sessions start and end cleanly."
+  - "On Vision Pro Safari: Enter VR works."

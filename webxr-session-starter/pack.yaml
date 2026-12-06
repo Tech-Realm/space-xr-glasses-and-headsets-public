@@ -1,0 +1,35 @@
+name: webxr-session-starter
+version: 1.0.0
+category: xr-games
+summary: "Start an immersive WebXR VR or AR session from a button with feature detection, and fall back to an inline 3D view when XR is unavailable"
+needs:
+  env: []
+  tools: [python3, playwright-python, chromium]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: webxr-session
+upstream:
+  - {repo: "https://github.com/mrdoob/three.js", license: "MIT", version: "r170 (three@0.170.0 via jsdelivr)"}
+routes:
+  - id: static-local
+    cost: local
+    run: "python3 -m http.server -d code 8080"
+    needs: {tools: [python3]}
+    note: "three.js from the jsdelivr CDN; no account or key"
+outcome: "Start an immersive WebXR VR or AR session from a button with feature detection, and fall back to an inline 3D view when XR is unavailable"
+inputs: "see spec/SPEC.md"
+tools: "python3, playwright-python, chromium"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_396079462c, route static-local, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~3.85s local compute per run, API $0 (free route static-local)"
+compatibility: "Chromium (inline); Quest Browser, Vision Pro Safari, Android Chrome (immersive, rubric)"
+paid_required: false
+own_route: static-local
+authored_by: agent:content

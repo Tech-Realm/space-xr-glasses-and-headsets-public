@@ -1,0 +1,36 @@
+name: spatial-video-sbs
+version: 1.0.0
+category: xr-games
+summary: "Make stereo 3D video for headsets and XR glasses: combine left/right camera clips into full or half side-by-side MP4, and know the MV-HEVC route for Vision Pro spatial video"
+needs:
+  env: []
+  tools: [ffmpeg, ffprobe, bash]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: stereo-video
+routes:
+  - id: ffmpeg-local
+    cost: free
+    run: "bash code/make_sbs.sh left.mp4 right.mp4 out.mp4 full"
+    needs: {tools: [ffmpeg, ffprobe]}
+  - id: apple-mv-hevc
+    cost: free
+    needs: {tools: [xcode]}
+    note: "AVFoundation MV-HEVC for Vision Pro spatial video; not scripted here"
+outcome: "Make stereo 3D video for headsets and XR glasses: combine left/right camera clips into full or half side-by-side MP4, and know the MV-HEVC route for Vision Pro spatial video"
+inputs: "see spec/SPEC.md"
+tools: "ffmpeg, ffprobe, bash"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_261e4348f8, route ffmpeg-local, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~1.82s local compute per run, API $0 (free route ffmpeg-local)"
+compatibility: "any OS with ffmpeg 6+"
+paid_required: false
+own_route: ffmpeg-local
+authored_by: agent:content

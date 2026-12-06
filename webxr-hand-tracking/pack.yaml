@@ -1,0 +1,35 @@
+name: webxr-hand-tracking
+version: 1.0.0
+category: xr-games
+summary: "Show the user's tracked hands (25 joints each) in a WebXR scene and detect a pinch, with a simulated hand outside a headset for testing"
+needs:
+  env: []
+  tools: [python3, playwright-python, chromium]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: webxr-hands
+upstream:
+  - {repo: "https://github.com/mrdoob/three.js", license: "MIT", version: "r170 (three@0.170.0 via jsdelivr)"}
+routes:
+  - id: static-local
+    cost: local
+    run: "python3 -m http.server -d code 8080"
+    needs: {tools: [python3]}
+    note: "three.js from the jsdelivr CDN; no account or key"
+outcome: "Show the user's tracked hands (25 joints each) in a WebXR scene and detect a pinch, with a simulated hand outside a headset for testing"
+inputs: "see spec/SPEC.md"
+tools: "python3, playwright-python, chromium"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_b9c8c1d6a0, route static-local, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~4.28s local compute per run, API $0 (free route static-local)"
+compatibility: "Chromium (simulated); Quest Browser / Vision Pro Safari for real hands (rubric)"
+paid_required: false
+own_route: static-local
+authored_by: agent:content

@@ -1,0 +1,87 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 0.3
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:31:30",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-lint",
+        "run": "r_3857339383",
+        "secs": 0.16
+      },
+      {
+        "at": "2026-12-04T18:04:20",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-lint",
+        "run": "r_3db9ab1a1d",
+        "secs": 0.4
+      },
+      {
+        "at": "2026-12-04T18:04:20",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-lint",
+        "run": "r_e475636452",
+        "secs": 0.28
+      },
+      {
+        "at": "2026-12-04T18:04:20",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-lint",
+        "run": "r_a2b7e9115a",
+        "secs": 0.37
+      },
+      {
+        "at": "2026-12-04T18:15:27",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-lint",
+        "run": "r_03fa5b18a4",
+        "secs": 0.17
+      },
+      {
+        "at": "2026-12-04T18:15:28",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-lint",
+        "run": "r_ef89ba412c",
+        "secs": 0.28
+      },
+      {
+        "at": "2026-12-04T18:15:28",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-lint",
+        "run": "r_fd3fcc6e6a",
+        "secs": 0.47
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 7,
+      "total": 7
+    },
+    "route": "local-lint",
+    "run": "r_fd3fcc6e6a",
+    "secs": 0.47,
+    "total": 2
+  }
+}

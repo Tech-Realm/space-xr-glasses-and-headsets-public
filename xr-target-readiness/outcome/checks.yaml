@@ -1,0 +1,16 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: good-site-ready
+    description: "template site passes every readiness rule"
+    run: "python3 code/xr_ready.py code/site"
+    expect_exit: 0
+    expect_regex: "XR READY"
+    timeout: 120
+  - name: bad-site-caught
+    description: "a page that auto-starts a session over http fails"
+    run: "python3 code/xr_ready.py outcome/fixtures/bad-site"
+    expect_exit: 1
+    expect_regex: "XR NOT READY \\([4-9]\\)"
+    timeout: 120
+rubric:
+  - "Page enters VR on Quest Browser and Vision Pro Safari after a deploy."

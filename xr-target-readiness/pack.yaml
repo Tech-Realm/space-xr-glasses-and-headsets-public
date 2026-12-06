@@ -1,0 +1,32 @@
+name: xr-target-readiness
+version: 1.0.0
+category: xr-games
+summary: "Check a web app is ready for Quest Browser and Vision Pro Safari (HTTPS, user-gesture session start, reference-space fallback, permissions policy, viewport) before testing on a headset"
+needs:
+  env: []
+  tools: [python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: webxr-readiness
+routes:
+  - id: local-lint
+    cost: free
+    run: "python3 code/xr_ready.py <site-dir>"
+    needs: {tools: [python3]}
+outcome: "Check a web app is ready for Quest Browser and Vision Pro Safari (HTTPS, user-gesture session start, reference-space fallback, permissions policy, viewport) before testing on a headset"
+inputs: "see spec/SPEC.md"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_3857339383, route local-lint, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.16s local compute per run, API $0 (free route local-lint)"
+compatibility: "any OS with Python 3.9+"
+paid_required: false
+own_route: local-lint
+authored_by: agent:content

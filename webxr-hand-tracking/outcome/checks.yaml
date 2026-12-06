@@ -1,0 +1,11 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: simulated-hand-renders
+    description: "25 joints drawn from the recorded hand, pinch state computed, no console errors"
+    run: python3 ../tools/webgl_check.py code --js "window.__hand.joints === 25" --js "typeof window.__hand.pinching === 'boolean'" --shot out/simulated-hand-renders.png
+    expect_exit: 0
+    expect_regex: "RESULT OK"
+    timeout: 240
+    network: true
+rubric:
+  - "On Quest: both hands visible and pinch fires reliably; no jitter at rest."
