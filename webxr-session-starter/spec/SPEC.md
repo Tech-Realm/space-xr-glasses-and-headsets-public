@@ -8,7 +8,7 @@ One page that works everywhere: on a headset it offers Enter VR / Enter AR (only
 2. The page asks `navigator.xr.isSessionSupported()` for `immersive-vr` and `immersive-ar` and only shows buttons for supported modes.
 3. Sessions start from a click (user activation) with `local-floor` reference space and `hand-tracking` as an optional feature.
 4. On session end the inline loop resumes.
-5. Check: `python3 ../tools/webgl_check.py code --js "window.__xr.mode === 'inline'"`.
+5. Check: `python3 _shared/tools/webgl_check.py code --js "window.__xr.mode === 'inline'"`.
 6. On a headset: open the page in Quest Browser / Vision Pro Safari and enter VR (rubric).
 
 ## Edge cases

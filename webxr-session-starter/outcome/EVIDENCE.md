@@ -9,7 +9,7 @@ Recorded by `lp pack check` in the TechRealm sandbox (lp 1.0.7). Re-run it yours
 checks:
   - name: inline-fallback
     description: "no headset: detection finishes, inline view renders, no console errors"
-    run: python3 ../tools/webgl_check.py code --js "window.__xr.detected === true" --js "window.__xr.mode === 'inline'"  --shot out/inline-fallback.png
+    run: python3 _shared/tools/webgl_check.py code --js "window.__xr.detected === true" --js "window.__xr.mode === 'inline'"  --shot out/inline-fallback.png
     expect_exit: 0
     expect_regex: "RESULT OK"
     timeout: 240

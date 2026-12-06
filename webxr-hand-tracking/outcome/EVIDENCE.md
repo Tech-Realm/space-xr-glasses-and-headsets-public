@@ -9,7 +9,7 @@ Recorded by `lp pack check` in the TechRealm sandbox (lp 1.0.7). Re-run it yours
 checks:
   - name: simulated-hand-renders
     description: "25 joints drawn from the recorded hand, pinch state computed, no console errors"
-    run: python3 ../tools/webgl_check.py code --js "window.__hand.joints === 25" --js "typeof window.__hand.pinching === 'boolean'" --shot out/simulated-hand-renders.png
+    run: python3 _shared/tools/webgl_check.py code --js "window.__hand.joints === 25" --js "typeof window.__hand.pinching === 'boolean'" --shot out/simulated-hand-renders.png
     expect_exit: 0
     expect_regex: "RESULT OK"
     timeout: 240
